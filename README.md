@@ -41,7 +41,13 @@ git clone https://github.com/Owhynaru/flagme.git
 cd flagme
 ```
 
-<!-- TODO: add run / usage instructions here -->
+## Usage
+```bash
+python3 flagme.py --start --code OWNCODE --lang EN -p 8799
+```
+Then used browser to join CTF HUB.
+search in browser at top 
+Example: <a href="#">http://102.168.1.1:8000</a>
 
 ## Features
 
