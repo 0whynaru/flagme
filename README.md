@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="20261222_012524.png" alt="FLAGME" width="420" />
+  <img src="readme_utills/title.png" alt="FLAGME" width="420" />
 </p>
 
 <p align="center">
