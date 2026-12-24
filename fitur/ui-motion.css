@@ -1,0 +1,63 @@
+/* ---- ui-motion: Hyprland motion language for the whole UI ---- windowsIn = popin easeOutQuint, windowsOut = easeInQuint, workspace = slidefade. Lightweight: transform/opacity only (compositor path), no layout/filter animation, short durations. All inside no-preference so reduced-motion stays instant. This separate source file is pasted at the end of the PAGE stylesheet at deploy. */
+@media (prefers-reduced-motion: no-preference){
+  @keyframes hyprPopIn{from{opacity:0; transform:scale(.95) translateY(8px)}to{opacity:1; transform:none}}
+  @keyframes hyprFadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes hyprRiseIn{from{opacity:0; transform:translateY(10px) scale(.985)}to{opacity:1; transform:none}}
+  @keyframes hyprSlideIn{from{opacity:0; transform:translateX(18px) scale(.98)}to{opacity:1; transform:none}}
+  @keyframes hyprSlideInKiri{from{opacity:0; transform:translateX(-18px) scale(.98)}to{opacity:1; transform:none}}
+  @keyframes hyprSlideOut{to{opacity:0; transform:translateX(18px) scale(.98)}}
+  @keyframes hyprPanelIn{from{opacity:0; transform:translateY(8px) scale(.99)}to{opacity:1; transform:none}}
+  @keyframes hyprMsgIn{from{opacity:0; transform:translateY(6px) scale(.99)}to{opacity:1; transform:none}}
+  @keyframes hyprIkonPop{from{opacity:0; transform:scale(.6)}to{opacity:1; transform:none}}
+  @keyframes hyprNaik{from{opacity:0; transform:translate(-50%,6px)}to{opacity:1; transform:translate(-50%,0)}}
+
+  /* dialog: popin ala window Hyprland */
+  dialog[open]{
+    animation: hyprPopIn .3s cubic-bezier(.22,1,.36,1) both;
+    will-change: transform, opacity;
+  }
+  dialog[open]::backdrop{animation: hyprFadeIn .22s cubic-bezier(.22,1,.36,1) both}
+
+  /* panel utama + kartu statistik: riseIn serempak rapat */
+  .panel{animation: hyprPanelIn .3s cubic-bezier(.22,1,.36,1) both}
+  .ops-item,.ops-dist{animation: hyprRiseIn .4s cubic-bezier(.22,1,.36,1) both}
+  .opsbar .ops-item:nth-of-type(1){animation-delay:0s}
+  .opsbar .ops-item:nth-of-type(2){animation-delay:.03s}
+  .opsbar .ops-item:nth-of-type(3){animation-delay:.06s}
+  .opsbar .ops-item:nth-of-type(4){animation-delay:.09s}
+  .opsbar .ops-item:nth-of-type(5){animation-delay:.12s}
+  .opsbar .ops-dist{animation-delay:.15s}
+
+  /* toast: slidefade masuk easeOutQuint, keluar easeInQuint */
+  .toast{
+    animation: hyprSlideIn .3s cubic-bezier(.22,1,.36,1) both;
+    will-change: transform, opacity;
+  }
+  .toast.gone{animation: hyprSlideOut .22s cubic-bezier(.64,0,.78,1) forwards}
+  .toast-icon{animation: hyprIkonPop .3s cubic-bezier(.22,1,.36,1) both}
+
+  /* login gate, new messages, new flags, pins, reply preview, success */
+  .gate-box{animation: hyprPopIn .35s cubic-bezier(.22,1,.36,1) both}
+  .message-enter{animation: hyprMsgIn .22s cubic-bezier(.22,1,.36,1) both}
+  .flag-new{animation: hyprRiseIn .25s cubic-bezier(.22,1,.36,1) both}
+  .board-pin.anim{animation: hyprRiseIn .22s cubic-bezier(.22,1,.36,1) both}
+  .preview-reply{animation: hyprRiseIn .22s cubic-bezier(.22,1,.36,1) both}
+  .success-enter.shown{animation: hyprPopIn .3s cubic-bezier(.22,1,.36,1) both}
+
+  /* small indicators: scroll-down button + count badge */
+  .to-bottom{animation: hyprNaik .18s cubic-bezier(.22,1,.36,1) both}
+  .count.pop{animation: hyprIkonPop .18s cubic-bezier(.22,1,.36,1) both}
+
+  /* phone tab switch: workspace slidefade (not applicable while focus chat is active) */
+  body[data-tab="chat"]:not(.focus-chat) .chat-panel{
+    animation: hyprSlideInKiri .3s cubic-bezier(.22,1,.36,1) both;
+  }
+  body[data-tab="flag"] .flag-panel{
+    animation: hyprSlideIn .3s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  /* phone tab button: press transition using the same curve */
+  .tabmobile button{
+    transition: transform .18s cubic-bezier(.22,1,.36,1), background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+}

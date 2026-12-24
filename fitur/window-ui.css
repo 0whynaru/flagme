@@ -1,0 +1,119 @@
+/* ---- window-ui: tidying buttons & popups in Tools/Fetch/Timer windows (+ other modal dialogs) with the same Hyprland motion language. Lightweight: transform/opacity transitions only, all animations inside no-preference. Select chevrons drawn with an embedded SVG (offline). ---- */
+
+/* uniform dialog button system */
+dialog .btn-main,
+dialog .btn-small{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .15s ease,
+    background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+dialog .btn-main{min-height: 38px}
+dialog .btn-small{min-height: 32px}
+dialog .btn-main .fa-solid,
+dialog .btn-small .fa-solid{margin-right: 0}
+dialog .btn-main:active{transform: translateY(2px) scale(.98)}
+dialog .btn-small:active{transform: translateY(1px) scale(.98)}
+dialog .btn-main:disabled,
+dialog .btn-small:disabled{opacity: .55; cursor: not-allowed}
+dialog .btn-main:focus-visible,
+dialog .btn-small:focus-visible,
+dialog .tools-tab:focus-visible,
+dialog .icon-btn:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* dialog bottom action row: divider line + consistent spacing */
+#dlgTools .dialog-action,
+#dlgFetch .dialog-action,
+#dlgTimer .dialog-action{
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* tab Tools: segmented pill dalam wadah inset */
+#dlgTools .tools-tabs{
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--inset);
+}
+#dlgTools .tools-tab{
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  height: 32px;
+  transition: transform .18s cubic-bezier(.22,1,.36,1), background-color .15s ease,
+    border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+#dlgTools .tools-tab:hover{background: var(--panel-2)}
+#dlgTools .tools-tab:active{transform: translateY(1px) scale(.97)}
+#dlgTools .tools-tab.active{
+  background: var(--btn);
+  border-color: var(--btn-shadow);
+  color: var(--btn-ink);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 3px 0 var(--btn-shadow);
+}
+#dlgTools .payload-item{
+  transition: transform .18s cubic-bezier(.22,1,.36,1), background-color .15s ease, border-color .15s ease;
+}
+#dlgTools .payload-item:hover{transform: translateX(2px)}
+#dlgTools .payload-to{
+  transition: transform .18s cubic-bezier(.22,1,.36,1), background-color .15s ease,
+    border-color .15s ease, color .15s ease;
+}
+#dlgTools .payload-to:active{transform: scale(.94)}
+
+/* Fetch: detail action cluster + aligned settings controls */
+#dlgFetch .fetch-action-full{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+#dlgFetch .fetch-manage{gap: 10px}
+#dlgFetch .fetch-manage select,
+#dlgFetch .fetch-manage input[type="number"]{height: 34px}
+
+/* Timer: jarak antar-field konsisten */
+#dlgTimer .field{margin-bottom: 12px}
+#dlgTimer .dialog-action{margin-bottom: 2px}
+
+/* select dalam window: chevron tertanam, popup trigger rapi */
+#dlgTools select,
+#dlgFetch select{
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%237c8aa0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+}
+
+/* other modal popups: corners consistent with windows */
+#dlgPalette,
+#dlgDecode,
+#dlgPeringkat,
+#dlgNama{border-radius: 16px}
+
+@media (prefers-reduced-motion: no-preference){
+  /* Tools panel swaps & appearing results: Hyprland rise-in */
+  #dlgTools .tools-panel:not([hidden]){
+    animation: hyprRiseIn .24s cubic-bezier(.22,1,.36,1) both;
+  }
+  #dlgTools .tools-result:not(:empty){
+    animation: hyprRiseIn .25s cubic-bezier(.22,1,.36,1) both;
+  }
+  #dlgFetch .fetch-pill{
+    animation: hyprIkonPop .2s cubic-bezier(.22,1,.36,1) both;
+  }
+}

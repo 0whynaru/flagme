@@ -1,0 +1,102 @@
+/* ---- intro-motion: F shifts to become the first letter of FLAGME, then LAGME follows ---- Order: boxed F lands -> shifts left & morphs into the letter F (font size matched to the text letters) -> L-A-G-M-E follows one by one with the same letter spacing -> loading spinner spins below the word. Green glow background removed, no divider line below the word. */
+.intro{background-image: none}
+.intro-word{gap: .3em; letter-spacing: normal}
+.intro-word span{letter-spacing: normal}
+.intro-word span:last-child{letter-spacing: normal}
+
+.intro-mark{animation: introFBaru 1.35s cubic-bezier(.2,.9,.25,1) both}
+
+@keyframes introFBaru{
+  0%{opacity:0; transform:translateY(-150%) rotate(-16deg) scale(.7,.6)}
+  18%{opacity:1}
+  38%{transform:translateY(0) rotate(0) scale(1.22,.78)}
+  48%{transform:translateY(-14%) rotate(-4deg) scale(.92,1.1)}
+  56%{transform:translateY(0) rotate(2deg) scale(1.06,.94)}
+  64%{opacity:1; transform:translateY(0) rotate(0) scale(1); background-color:#9fef00; color:#0b1200; border-radius:16px; font-size:34px}
+  88%{transform:translateX(var(--fgeser,-96px)) scale(1); background-color:transparent; color:var(--ink); border-radius:10px; font-size:var(--fhuruf,46px)}
+  100%{opacity:1; transform:translateX(var(--fgeser,-96px)) scale(1); background-color:transparent; color:var(--ink); border-radius:10px; font-size:var(--fhuruf,46px)}
+}
+
+.intro-loading{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  opacity: 0;
+}
+.intro-loading-ring{
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--btn);
+}
+.intro-loading-text{display: none}
+
+@media (prefers-reduced-motion: no-preference){
+  .intro-word span{
+    animation: introLetterBaru .55s cubic-bezier(.22,1,.36,1) both;
+    animation-delay: calc(1.38s + var(--i) * 110ms);
+  }
+  .intro-word span:first-child{opacity: 0; animation: none}
+  .intro-loading{animation: introLoadMuncul .3s cubic-bezier(.22,1,.36,1) 2.45s both}
+  .intro-loading-ring{animation: introLoadPutar .95s linear infinite}
+  @keyframes introLetterBaru{
+    0%{opacity:0; transform:translate(14px,38%) scale(.82); filter:blur(2px)}
+    100%{opacity:1; transform:none; filter:none}
+  }
+  @keyframes introLoadMuncul{
+    from{opacity:0; transform:translateY(6px)}
+    to{opacity:1; transform:none}
+  }
+  @keyframes introLoadPutar{
+    to{transform:rotate(360deg)}
+  }
+  @keyframes bhZoom{
+    0%{opacity:0; transform:scale(1.18)}
+    35%{opacity:1}
+    75%{opacity:1; transform:scale(1)}
+    100%{opacity:0; transform:scale(.98)}
+  }
+  .blackhat-splash.shown .blackhat-logo{animation: bhZoom 1.4s cubic-bezier(.22,1,.36,1) both}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .intro-word span:first-child{opacity: 1 !important}
+  .intro-loading{display: none}
+  .blackhat-splash.blackhat-splash{display: none !important}
+}
+
+/* BLACKHAT splash after the intro fades, before login (no film bar) */
+.blackhat-splash{
+  position: fixed;
+  inset: 0;
+  z-index: 290;
+  display: grid;
+  place-items: center;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.blackhat-splash.shown{opacity: 1; pointer-events: auto; cursor: pointer}
+.blackhat-logo{
+  display: block;
+  width: clamp(190px, 46vmin, 310px);
+  height: auto;
+  filter: invert(1);
+}
+/* port + machine label: stays on every page (intro, splash, login, app) */
+.port-label{
+  position: fixed;
+  left: 14px;
+  bottom: 4px;
+  z-index: 1650;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: normal;
+  color: #8a8f98;
+  pointer-events: none;
+}

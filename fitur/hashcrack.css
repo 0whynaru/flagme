@@ -1,0 +1,44 @@
+/* ---- hashcrack: blok cracker di tab Hash, progress bar tipis ---- */
+.hc-block{margin-top: 16px}
+.hc-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+.hc-row .field{flex: 1; min-width: 170px}
+.hc-row select{height: 34px}
+.hc-rules{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 6px 0 10px;
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+.hc-prog{
+  height: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--inset);
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+#hcBar{
+  height: 100%;
+  width: 0;
+  background: var(--btn);
+  transition: width .2s ease;
+}
+.hc-info{font-family: var(--font-mono); font-size: 11px; color: var(--ink-dim)}
+.hc-result{
+  margin-top: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--inset));
+  padding: 10px 11px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}

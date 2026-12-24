@@ -1,0 +1,361 @@
+/* ---- windows: Timer/Tools/Web Fetch as floating desktop windows ---- Non-modal dialogs that can be dragged anywhere, edge-snapped, maximized, minimized to the bottom taskbar pill. Hyprland animation: popin easeOutQuint on open, easeInQuint shrinking to the taskbar on close/minimize. Transform/opacity only (snap/maximize moves geometry once). */
+dialog.window[open]{
+  animation: none;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  margin: 0;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, border-color .2s ease, filter .25s ease;
+}
+@media (min-width: 961px){
+  dialog.window[open]{
+    backdrop-filter: blur(10px) saturate(1.25);
+    -webkit-backdrop-filter: blur(10px) saturate(1.25);
+  }
+}
+dialog.window:not(.window-active){filter: brightness(.94) saturate(.92)}
+dialog.window .dialog-content{
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-top: 0;
+  padding-bottom: 26px;
+}
+dialog.window.window-active{
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  box-shadow: 0 30px 76px rgba(0,0,0,.58), 0 4px 18px rgba(0,0,0,.3);
+}
+dialog.window.window-discret{
+  transform: scale(1.015);
+  box-shadow: 0 38px 96px rgba(0,0,0,.62), 0 6px 22px rgba(0,0,0,.34);
+  cursor: grabbing;
+}
+dialog.window.window-snapkandidat{
+  box-shadow: 0 0 0 2px var(--btn), 0 30px 76px rgba(0,0,0,.58) !important;
+}
+#snapPreview{
+  position: fixed;
+  z-index: 4600;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--btn);
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 16%, transparent) 0 10px, transparent 10px 22px),
+    color-mix(in srgb, var(--accent) 7%, transparent);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px var(--panel);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s ease, left .18s cubic-bezier(.22,1,.36,1), top .18s cubic-bezier(.22,1,.36,1),
+    width .18s cubic-bezier(.22,1,.36,1), height .18s cubic-bezier(.22,1,.36,1);
+}
+.window-bar:hover{
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 8%, transparent) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 55%, var(--panel)), var(--panel));
+}
+.window-resize:hover{opacity: 1}
+#snapPreview.shown{opacity: 1}
+.window-resize{
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 20px;
+  height: 20px;
+  z-index: 5;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(to top right, transparent 0 58%, var(--line-strong) 58% 68%, transparent 68% 78%, var(--line-strong) 78% 88%, transparent 88%);
+  opacity: .75;
+}
+dialog.window.window-hidden{display: none !important}
+
+.window-bar{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  padding: 10px 10px 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 55%, var(--panel)), var(--panel));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.window-bar h2{
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.window-bar.discret{cursor: grabbing}
+/* window-bar button style = exactly .icon-btn (the X button in Tools) */
+.window-btn{
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--inset);
+  color: var(--ink-dim);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 3px 0 var(--panel-shadow);
+  transition: transform .18s cubic-bezier(.22,1,.36,1), background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.window-btn:hover{border-color: var(--accent); color: var(--accent); background: var(--panel-2)}
+.window-btn:active{transform: scale(.94)}
+/* minimize icon drawn in CSS: the fa-minus glyph is not in the embedded FontAwesome subset */
+.window-min-bar{
+  display: block;
+  width: 12px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.window-btn.window-pin-active{
+  background: var(--btn);
+  color: var(--btn-ink);
+  border-color: var(--btn-shadow);
+}
+.chip-pin-icon{display: none}
+.chip-window.chip-pin .chip-pin-icon{
+  display: inline-flex;
+  color: var(--accent);
+  font-size: 10px;
+}
+.chip-window.chip-scratch{border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line-strong))}
+.chip-window.chip-scratch .chip-main{opacity: .6}
+.chip-window.chip-timer-running .chip-dot{background: var(--accent)}
+.chip-window.chip-critical .chip-dot{background: var(--bad)}
+.chip-window.chip-critical .chip-label{color: var(--bad)}
+
+@media (prefers-reduced-motion: no-preference){
+  @keyframes hyprWinIn{
+    from{opacity:0; transform:scale(.92) translateY(14px)}
+    to{opacity:1; transform:none}
+  }
+  @keyframes hyprWinOut{
+    to{opacity:0; transform:scale(.94) translateY(12px)}
+  }
+  @keyframes hyprWinMin{
+    to{opacity:0; transform:translate(var(--tx,0px), var(--ty,0px)) scale(.18)}
+  }
+  @keyframes hyprWinFocus{
+    from{transform:scale(.985)}
+    to{transform:none}
+  }
+  @keyframes hyprWinLand{
+    from{transform:scale(1.015)}
+    to{transform:none}
+  }
+  dialog.window.window-open{animation: hyprWinIn .34s cubic-bezier(.22,1,.36,1) both}
+  dialog.window.window-close{
+    animation: hyprWinOut .2s cubic-bezier(.64,0,.78,1) both;
+    pointer-events: none;
+  }
+  dialog.window.window-minim{
+    animation: hyprWinMin .28s cubic-bezier(.64,0,.78,1) both;
+    pointer-events: none;
+  }
+  dialog.window.window-focus-pop{animation: hyprWinFocus .18s cubic-bezier(.22,1,.36,1) both}
+  dialog.window.window-mendarat{animation: hyprWinLand .22s cubic-bezier(.22,1,.36,1) both}
+  @keyframes hyprChipIn{
+    from{opacity:0; transform:translateY(12px) scale(.6)}
+    to{opacity:1; transform:none}
+  }
+  @keyframes hyprChipOut{
+    to{opacity:0; transform:translateY(8px) scale(.7)}
+  }
+  @keyframes hyprChipBounce{
+    0%{transform:none}
+    35%{transform:translateY(-5px) scale(1.14)}
+    70%{transform:translateY(1px) scale(.98)}
+    100%{transform:none}
+  }
+  .chip-window.chip-enter{animation: hyprChipIn .3s cubic-bezier(.22,1,.36,1) both}
+  .chip-window.chip-exit{animation: hyprChipOut .18s cubic-bezier(.64,0,.78,1) both}
+  .chip-window.chip-restored{animation: hyprChipBounce .36s cubic-bezier(.22,1,.36,1) both}
+  @keyframes hyprChipDot{0%,100%{opacity:1}50%{opacity:.3}}
+  .chip-window.chip-timer-running .chip-dot{animation: hyprChipDot 1.6s ease-in-out infinite}
+  .chip-window.chip-critical .chip-dot{animation-duration: .7s}
+  @keyframes hyprWinScratchIn{
+    from{opacity:0; transform:translateY(36px) scale(.97)}
+    to{opacity:1; transform:none}
+  }
+  @keyframes hyprWinScratchOut{
+    to{opacity:0; transform:translateY(36px) scale(.97)}
+  }
+  dialog.window.window-scratch-in{animation: hyprWinScratchIn .3s cubic-bezier(.22,1,.36,1) both}
+  dialog.window.window-scratch-out{
+    animation: hyprWinScratchOut .22s cubic-bezier(.64,0,.78,1) both;
+    pointer-events: none;
+  }
+  @keyframes hyprWinDeskOut{to{opacity:0; transform:translateX(var(--arah,-28px)) scale(.98)}}
+  @keyframes hyprWinDeskIn{from{opacity:0; transform:translateX(var(--arah2,28px)) scale(.98)}to{opacity:1; transform:none}}
+  dialog.window.window-desktop-exit{
+    animation: hyprWinDeskOut .22s cubic-bezier(.64,0,.78,1) both;
+    pointer-events: none;
+  }
+  dialog.window.window-desktop-enter{animation: hyprWinDeskIn .3s cubic-bezier(.22,1,.36,1) both}
+  dialog.window.window-geom{
+    transition: left .35s cubic-bezier(.65,0,.35,1), top .35s cubic-bezier(.65,0,.35,1),
+      width .35s cubic-bezier(.65,0,.35,1), height .35s cubic-bezier(.65,0,.35,1),
+      transform .18s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, border-color .2s ease;
+  }
+  .workbench{transition: padding-bottom .3s cubic-bezier(.22,1,.36,1)}
+  .pill-taskbar{transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .25s ease, width .32s cubic-bezier(.22,1,.36,1)}
+}
+
+/* ---- bottom taskbar pill ---- */
+.pill-taskbar{
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 0);
+  transform-origin: bottom center;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 16px);
+  padding: 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgba(0,0,0,.45);
+}
+.pill-taskbar.pill-hidden{
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 22px) scale(.92);
+}
+body.focus-chat .pill-taskbar{
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 22px) scale(.92);
+}
+.chip-window{
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transform-origin: bottom center;
+  transition: transform .16s cubic-bezier(.22,1,.36,1), opacity .18s ease;
+}
+.chip-window.chip-hidden{display: none}
+.chip-window{position: relative}
+.chip-window:hover{z-index: 2}
+.chip-window.chip-active{
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+.chip-window.chip-min .chip-main{opacity: .55}
+.chip-main{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .18s cubic-bezier(.22,1,.36,1), color .18s ease, opacity .18s ease, transform .18s cubic-bezier(.22,1,.36,1);
+}
+.chip-main:hover{background: var(--panel-2)}
+.chip-main:active{transform: scale(.94)}
+.chip-window.chip-active .chip-main{background: var(--btn); color: var(--btn-ink)}
+.chip-main .fa-solid{font-size: 13px}
+.chip-dot{
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ink-faint); flex: none;
+}
+.chip-window.chip-active .chip-dot{background: var(--btn-ink)}
+.chip-window:not(.chip-min) .chip-dot{background: var(--accent)}
+.chip-x{
+  width: 24px; height: 24px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, transform .18s cubic-bezier(.22,1,.36,1);
+}
+.chip-x:hover{background: var(--bad); color: #fff}
+.chip-x:active{transform: scale(.9)}
+
+/* virtual desktop segment left of the pill */
+.pill-seg{
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding-right: 8px;
+  margin-right: 2px;
+  border-right: 1px solid var(--line);
+}
+.seg-btn{
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-dim);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .18s cubic-bezier(.22,1,.36,1), color .18s ease, transform .18s cubic-bezier(.22,1,.36,1);
+}
+.seg-btn:hover{background: var(--panel-2)}
+.seg-btn:active{transform: scale(.92)}
+.seg-btn.seg-active{background: var(--btn); color: var(--btn-ink)}
+.chip-desktop-badge{
+  display: none;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--inset);
+  color: var(--ink-dim);
+}
+.chip-window.chip-desktopLain .chip-desktop-badge{display: inline-flex}
+.chip-window.chip-desktopLain{opacity: .75}
+
+/* room for the pill + raised toast while the taskbar is shown */
+body.has-window .workbench{padding-bottom: 76px}
+body.has-window #wadahToast{bottom: 84px}
+#wadahToast{z-index: 1600}
+
+@media (max-width: 430px){
+  .chip-window .chip-label{display: none}
+  .chip-main{padding: 0 8px}
+}

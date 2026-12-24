@@ -1,0 +1,35 @@
+/* ---- layout-mode: split Chat|Flag <-> one full panel (smart gaps) ---- Desktop only (>=961px); on phones this layout maps to the Chat/Flag tabs. Panel moves are animated with FLIP from layout-mode.js. */
+@media (min-width: 961px){
+  body[data-layout="chat"] .workbench,
+  body[data-layout="papan"] .workbench{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  body[data-layout="chat"] .workbench .flag-panel{display: none}
+  body[data-layout="papan"] .workbench .chat-panel{display: none}
+}
+
+/* cegah gestur navigasi/overscroll browser merebut swipe horizontal di header */
+html, body{overscroll-behavior: none}
+.chat-panel .panel-head,
+.flag-panel .panel-head{touch-action: pan-y}
+
+.layout-icon{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5px;
+  width: 14px;
+  height: 12px;
+}
+.layout-icon i{
+  display: block;
+  background: currentColor;
+  border-radius: 2px;
+}
+.layout-btn[aria-pressed="true"] .layout-icon i:last-child{opacity: .35}
+
+@media (prefers-reduced-motion: no-preference){
+  .workbench{
+    transition: padding .35s cubic-bezier(.22,1,.36,1), gap .35s cubic-bezier(.22,1,.36,1);
+  }
+}

@@ -1,0 +1,48 @@
+/* ---- smartpaste: quick-action popup on paste (flag/hash/JWT/URL/base64) ---- */
+.smartpaste-pop{
+  position: fixed;
+  z-index: 1700;
+  width: min(360px, calc(100vw - 24px));
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 22px 54px rgba(0,0,0,.5);
+}
+.smartpaste-pop[hidden]{display: none !important}
+.sp-title{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+}
+.sp-row{border-top: 1px solid var(--line); padding: 8px 0 2px}
+.sp-row:first-of-type{border-top: 0; padding-top: 0}
+.sp-type{
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.sp-value{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 2px 0 7px;
+}
+.sp-action{display: flex; flex-wrap: wrap; gap: 6px}
+@media (prefers-reduced-motion: no-preference){
+  .smartpaste-pop.anim{animation: hyprPopIn .25s cubic-bezier(.22,1,.36,1) both}
+}

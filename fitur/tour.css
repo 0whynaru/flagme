@@ -1,0 +1,151 @@
+/* ---- tour: Tur Fitur FLAGME gaya HackTheBox (spotlight + dialog maskot) ---- */
+.tour-spotlight{
+  position: fixed;
+  z-index: 1750;
+  border: 2px solid var(--btn);
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgba(3, 6, 10, .62);
+  pointer-events: none;
+}
+.tour-spotlight[hidden]{display: none !important}
+.tour-card{
+  position: fixed;
+  z-index: 1760;
+  width: min(430px, calc(100vw - 24px));
+  padding: 16px 18px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 60%, var(--panel)), var(--panel));
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.55);
+}
+.tour-card[hidden]{display: none !important}
+.tour-card::before{
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  border-top: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  transform: rotate(45deg);
+}
+.tour-card.direction-bottom::before{top: -8px; left: var(--panahX, 32px)}
+.tour-card.direction-top::before{bottom: -8px; left: var(--panahX, 32px); transform: rotate(225deg)}
+.tour-label{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.tour-content-row{display: flex; gap: 14px; align-items: flex-start}
+.tour-mascot{
+  flex: none;
+  width: 84px;
+  height: auto;
+  min-height: 84px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.45));
+}
+.tour-text{flex: 1; min-width: 0}
+.tour-text h3{
+  margin: 2px 0 6px;
+  font-size: 14px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.tour-text p{margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-dim)}
+.tour-action{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.tour-count{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-right: auto;
+}
+.tour-btn{
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  border: 1px solid var(--line-strong);
+  background: var(--inset);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: transform .18s cubic-bezier(.22,1,.36,1), background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.tour-btn:hover{border-color: var(--accent); color: var(--accent)}
+.tour-btn:active{transform: scale(.95)}
+.tour-btn.main{
+  background: var(--btn);
+  border-color: var(--btn-shadow);
+  color: var(--btn-ink);
+}
+.tour-btn.main:hover{background: var(--btn-hover); color: var(--btn-ink)}
+.tour-btn:disabled{opacity: .45; cursor: default}
+
+/* dialog sambutan pertama masuk */
+.tour-welcome{
+  position: fixed;
+  inset: 0;
+  z-index: 1770;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(3, 6, 10, .62);
+}
+.tour-welcome[hidden]{display: none !important}
+.tour-welcome-card{
+  width: min(520px, 100%);
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 60%, var(--panel)), var(--panel));
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  box-shadow: 0 28px 70px rgba(0,0,0,.6);
+  text-align: center;
+}
+.tour-welcome-mascot{
+  width: 142px;
+  height: auto;
+  min-height: 142px;
+  margin: 0 auto 12px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 10px 22px rgba(0,0,0,.5));
+}
+.tour-welcome-card h2{
+  margin: 0 0 8px;
+  font-size: 19px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.tour-welcome-card p{
+  margin: 0 auto 18px;
+  max-width: 38ch;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-dim);
+}
+.tour-welcome-action{display: flex; gap: 10px; justify-content: center; flex-wrap: wrap}
+
+@media (max-width: 640px){
+  .tour-mascot{width: 62px; height: auto; min-height: 62px}
+  .tour-welcome-mascot{width: 115px; height: auto; min-height: 115px}
+  .tour-card{padding: 14px 14px 12px}
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .tour-spotlight{
+    transition: left .35s cubic-bezier(.22,1,.36,1), top .35s cubic-bezier(.22,1,.36,1),
+      width .35s cubic-bezier(.22,1,.36,1), height .35s cubic-bezier(.22,1,.36,1);
+  }
+  .tour-card.anim{animation: hyprPopIn .28s cubic-bezier(.22,1,.36,1) both}
+  .tour-welcome-card{animation: hyprPopIn .32s cubic-bezier(.22,1,.36,1) both}
+}

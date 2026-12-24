@@ -1,0 +1,98 @@
+/* ---- lanmap: peta kehadiran tim di LAN (window Peta LAN) ---- */
+.ops-online{cursor: pointer}
+.lanmap-place{
+  position: relative;
+  height: 320px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--inset);
+  background-image: radial-gradient(circle, var(--line) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  overflow: hidden;
+}
+.lanmap-line{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lanmap-line line{
+  stroke: var(--line-strong);
+  stroke-width: .35;
+}
+.lanmap-host{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  z-index: 3;
+}
+.lanmap-node{
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 84px;
+  text-align: center;
+  z-index: 2;
+}
+.lanmap-avatar{
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--panel-2);
+  border: 2px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+.lanmap-node.fresh .lanmap-avatar{border-color: var(--accent)}
+.lanmap-label{
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lanmap-ip{
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ink-faint);
+}
+@media (prefers-reduced-motion: no-preference){
+  @keyframes lanNodeIn{
+    from{opacity:0; transform:translate(-50%,-50%) scale(.5)}
+    to{opacity:1; transform:translate(-50%,-50%) scale(1)}
+  }
+  @keyframes lanPulse{
+    0%{opacity:.9; transform:scale(1)}
+    100%{opacity:0; transform:scale(1.35)}
+  }
+  .lanmap-node.enter{animation: lanNodeIn .32s cubic-bezier(.22,1,.36,1) both}
+  .lanmap-node.fresh .lanmap-avatar::after{
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    animation: lanPulse 2s cubic-bezier(.22,1,.36,1) infinite;
+  }
+}

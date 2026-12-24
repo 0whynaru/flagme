@@ -1,0 +1,88 @@
+/* ---- hexview: penampil hex baca-saja di tab Tools (chunked, ringan) ---- */
+.hex-bar{
+  display: grid;
+  grid-template-columns: 1.2fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 8px;
+}
+.hex-action{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+.hex-action select{height: 30px}
+.hex-info{font-family: var(--font-mono); font-size: 11px}
+.hex-magic{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0 8px;
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--inset));
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+.hex-grid{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.7;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--inset);
+  padding: 10px 11px;
+  overflow: auto;
+  max-height: 300px;
+}
+.hex-row{
+  display: grid;
+  grid-template-columns: 58px auto 1fr;
+  gap: 12px;
+  white-space: nowrap;
+}
+.hex-off{color: var(--ink-faint)}
+.hex-byte.highlight{
+  background: var(--btn);
+  color: var(--btn-ink);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.hex-strings{
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--inset);
+  padding: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  display: grid;
+  gap: 3px;
+}
+.hex-string{
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.hex-string:hover{background: var(--panel-2)}
+.hex-string .hex-off{flex: none}
+.hex-string-t{overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+@media (max-width: 640px){
+  .hex-bar{grid-template-columns: 1fr}
+  .hex-row{grid-template-columns: 52px auto 1fr; gap: 8px}
+}
