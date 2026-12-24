@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="readme_utills/title.png" alt="FLAGME" width="420" />
+<img src="readme_utills/titles.png" alt="FLAGME" width="420" />
 
 **A CTF team hub and toolkit that runs on your own network.**
 
