@@ -115,7 +115,7 @@ FILE_CUSTOM_PAYLOADS = os.path.join(DATA_DIR, "payloads_kustom.json")
 
 VERSION = "1.1"
 
-STATUS = ("baru", "disubmit", "benar", "invalid")
+STATUS = ("baru", "disubmit", "benar", "salah")
 
 REACTIONS = ("🔥", "👍", "❤️", "😂", "👀")
 
@@ -9318,7 +9318,7 @@ return text;
 
 function labelStatus(s) {
 
-const _stMap = { baru: "new", disubmit: "submitted", benar: "correct" };
+const _stMap = { baru: "new", disubmit: "submitted", benar: "correct", salah: "wrong" };
 return t("status." + (_stMap[s] || s));
 
 }
@@ -14620,7 +14620,7 @@ copyLabel.title = t("tools.copyPayload");
 
 copyLabel.addEventListener("click", function () { copyText(p, copyLabel); });
 
-const chip = el("span", "payload-cat", categoryVal + " · " + t("tools.origin" + item.asal.charAt(0).toUpperCase() + item.asal.slice(1)));
+const chip = el("span", "payload-cat", categoryVal + " · " + t("tools.origin" + item.originText.charAt(0).toUpperCase() + item.originText.slice(1)));
 
 const bintang = el("button", "payload-to", favPayloads.has(favKey) ? "★" : "☆");
 
@@ -14656,7 +14656,7 @@ $("repeaterUrl").focus();
 
 rowEl.append(copyLabel, chip, bintang, ke);
 
-if (item.asal === "tim") {
+if (item.originText === "tim") {
 
 const removeKey = el("button", "payload-to", "×");
 
@@ -17201,7 +17201,7 @@ function candidateSmart(s) {
 
 const resultVal = [];
 
-const add = function (nama, text) { if (typeof text === "string" && text && text !== s) resultVal.push({ nama: nama, resultVal: text }); };
+const add = function (nama, text) { if (typeof text === "string" && text && text !== s) resultVal.push({ nama: nama, hasil: text }); };
 
 const rawText = String(s).trim();
 
@@ -17345,7 +17345,7 @@ const buf = await new Response(new Blob([bb]).stream().pipeThrough(new Decompres
 
 const t = textCleanSmart(new Uint8Array(buf));
 
-if (t && scoreTextSmart(t) > 0.7) resultVal.push({ nama: fmt === "gzip" ? "Gunzip" : "Inflate (zlib)", resultVal: t });
+if (t && scoreTextSmart(t) > 0.7) resultVal.push({ nama: fmt === "gzip" ? "Gunzip" : "Inflate (zlib)", hasil: t });
 
 } catch (e) {}
 

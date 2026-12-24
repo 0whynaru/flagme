@@ -115,7 +115,7 @@ FILE_CUSTOM_PAYLOADS = os.path.join(DATA_DIR, "payloads_kustom.json")
 
 VERSION = "1.1"
 
-STATUS = ("baru", "disubmit", "benar", "invalid")
+STATUS = ("baru", "disubmit", "benar", "salah")
 
 REACTIONS = ("🔥", "👍", "❤️", "😂", "👀")
 

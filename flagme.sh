@@ -45,7 +45,7 @@ Opsi:
   -h, --help       tampilkan bantuan ini
 
 Menjalankan tanpa service:
-  flagme --kode RAHASIA
+  flagme --code RAHASIA
 EOF
 }
 
@@ -218,7 +218,7 @@ After=network.target
 [Service]
 Type=simple
 WorkingDirectory=$PREFIX
-ExecStart=$PYTHON_BIN $PREFIX/ctf.py --data $PREFIX --host $HOST --port $PORT --kode $KODE_SERVICE --bahasa $BAHASA
+ExecStart=$PYTHON_BIN $PREFIX/ctf.py --data $PREFIX --host $HOST --port $PORT --code $KODE_SERVICE --lang $BAHASA
 Restart=on-failure
 RestartSec=3
 
@@ -229,7 +229,7 @@ EOF
     "${SYSTEMCTL[@]}" enable --now "$SERVICE_NAME"
   else
     echo "systemctl tidak ditemukan — service dilewati. Jalankan manual:" >&2
-    echo "  flagme --kode $KODE_SERVICE --port $PORT" >&2
+    echo "  flagme --code $KODE_SERVICE --port $PORT" >&2
     SERVICE=0
   fi
 fi
@@ -257,7 +257,7 @@ if [ "$SERVICE" = 1 ]; then
     echo "  Cek log   : journalctl --user -u flagme -f"
   fi
 else
-  echo "  Jalankan  : flagme --kode RAHASIA"
+  echo "  Jalankan  : flagme --code RAHASIA"
 fi
 if [ -n "$IP_LAN" ]; then
   echo "  Buka      : http://$IP_LAN:$PORT"
