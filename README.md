@@ -37,8 +37,6 @@ On Windows, use `python` instead of `python3`.
 
 The console prints the address to open. Teammates join the same network, open that address (for example `http://192.168.1.10:8000`), then enter the team code and a display name. Press `Ctrl+C` to stop.
 
-`flagme.py` is an identical copy of `ctf.py`, so either one works.
-
 ### Install on Linux or macOS
 
 ```bash
