@@ -30,7 +30,7 @@ FLAGME started as a personal project to save time during CTF competitions such a
 ```bash
 git clone https://github.com/0whynaru/flagme.git
 cd flagme
-python3 ctf.py --code TEAM123
+python3 flagme.py --code TEAM123
 ```
 
 On Windows, use `python` instead of `python3`.
@@ -144,7 +144,7 @@ On Windows, allow Python through the firewall when prompted.
 
 ## Development
 
-`ctf.py` and `flagme.py` are generated. Edit `src/parts/` and `webui/page.html`, then rebuild:
+`flagme.py` are generated. Edit `src/parts/` and `webui/page.html`, then rebuild:
 
 ```bash
 python3 build.py
